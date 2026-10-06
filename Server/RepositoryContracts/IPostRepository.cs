@@ -4,9 +4,10 @@ namespace RepositoryContracts;
 
 public interface IPostRepository
 {
-    Task<Post> AddAsync(Post post);
-    Task UpdateAsync(Post post);
+    Task<Entities.Post> AddAsync(Entities.Post post);
+    Task UpdateAsync(Entities.Post post);
     Task DeleteAsync(int id);
-    Task<Post> GetSingleAsync(int id);
-    IQueryable<Post> GetMany();
+    Task<Entities.Post> GetSingleAsync(int id);
+    IQueryable<Entities.Post> GetMany();
+    
 }
