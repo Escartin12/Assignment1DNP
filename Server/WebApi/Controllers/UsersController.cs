@@ -18,7 +18,7 @@ public class UsersController(IUserRepository userRepository) : ControllerBase
             users = users.Where(user => user.UserName.Contains(userName, StringComparison.OrdinalIgnoreCase));
         }
 
-        return Ok(users.Select(ToDto).ToList());
+        return Ok(users.AsEnumerable().Select(ToDto).ToList());
     }
 
     [HttpGet("{id:int}")]

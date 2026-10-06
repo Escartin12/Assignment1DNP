@@ -23,7 +23,7 @@ public class PostsController(IPostRepository postRepository, IUserRepository use
             posts = posts.Where(post => matchingUserIds.Contains(post.UserId));
         }
 
-        return Ok(posts.Select(ToDto).ToList());
+        return Ok(posts.AsEnumerable().Select(ToDto).ToList());
     }
 
     [HttpGet("{id:int}")]

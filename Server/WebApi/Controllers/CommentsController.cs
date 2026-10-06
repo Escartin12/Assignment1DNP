@@ -23,7 +23,7 @@ public class CommentsController(ICommentRepository commentRepository, IUserRepos
             comments = comments.Where(comment => matchingUserIds.Contains(comment.UserId));
         }
 
-        return Ok(comments.Select(ToDto).ToList());
+        return Ok(comments.AsEnumerable().Select(ToDto).ToList());
     }
 
     [HttpGet("{id:int}")]
