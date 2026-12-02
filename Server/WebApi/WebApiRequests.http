@@ -1,0 +1,11 @@
+### Create a user in the SQLite database
+POST https://localhost:7005/api/users
+Content-Type: application/json
+
+{
+  "userName": "testuser",
+  "password": "testpassword"
+}
+
+### Get all users
+GET https://localhost:7005/api/users

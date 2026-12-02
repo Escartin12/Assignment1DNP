@@ -1,0 +1,35 @@
+@page "/users/new"
+@inject BlazorApp.HttpServices.IUserService UserService
+@inject NavigationManager Navigation
+
+<PageTitle>Create user</PageTitle>
+
+<h1>Create user</h1>
+<label>User name</label>
+<input @bind="userName" />
+<label>Password</label>
+<input type="password" @bind="password" />
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <p class="error">@errorMessage</p>
+}
+<button @onclick="CreateAsync">Create account</button>
+
+@code {
+    private string userName = string.Empty;
+    private string password = string.Empty;
+    private string? errorMessage;
+
+    private async Task CreateAsync()
+    {
+        try
+        {
+            await UserService.CreateAsync(new CreateUserDto { UserName = userName, Password = password });
+            Navigation.NavigateTo("login");
+        }
+        catch (Exception exception)
+        {
+            errorMessage = exception.Message;
+        }
+    }
+}

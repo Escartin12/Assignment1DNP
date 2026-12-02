@@ -1,0 +1,33 @@
+@inherits LayoutComponentBase
+@inject AuthenticationStateProvider AuthProvider
+@inject NavigationManager Navigation
+
+<div class="page-shell">
+    <header>
+        <a href="">Forum</a>
+        <nav>
+            <a href="posts">Posts</a>
+            <AuthorizeView>
+                <Authorized>
+                    <a href="posts/new">Create post</a>
+                    <a href="users/new">Create user</a>
+                    <span>Hello, @context.User.Identity?.Name</span>
+                    <button @onclick="Logout">Log out</button>
+                </Authorized>
+                <NotAuthorized>
+                    <a href="login">Log in</a>
+                    <a href="users/new">Create user</a>
+                </NotAuthorized>
+            </AuthorizeView>
+        </nav>
+    </header>
+    <main>@Body</main>
+</div>
+
+@code {
+    private void Logout()
+    {
+        ((SimpleAuthProvider)AuthProvider).Logout();
+        Navigation.NavigateTo("/");
+    }
+}

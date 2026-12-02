@@ -7,4 +7,18 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <!-- This is only the original starter console project. Do not compile the
+         separate Server, Shared, and Client projects a second time here. -->
+    <ItemGroup>
+        <Compile Remove="Server\**\*.cs" />
+        <Compile Remove="Shared\**\*.cs" />
+        <Compile Remove="Client\**\*.cs" />
+        <EmbeddedResource Remove="Server\**\*" />
+        <EmbeddedResource Remove="Shared\**\*" />
+        <EmbeddedResource Remove="Client\**\*" />
+        <None Remove="Server\**\*" />
+        <None Remove="Shared\**\*" />
+        <None Remove="Client\**\*" />
+    </ItemGroup>
+
 </Project>

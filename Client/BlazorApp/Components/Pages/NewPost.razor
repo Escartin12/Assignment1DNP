@@ -1,0 +1,46 @@
+@page "/posts/new"
+@attribute [Authorize]
+@inject BlazorApp.HttpServices.IPostService PostService
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager Navigation
+@using System.Security.Claims
+
+<PageTitle>Create post</PageTitle>
+
+<h1>Create post</h1>
+<label>Title</label>
+<input @bind="title" />
+<label>Body</label>
+<textarea @bind="body"></textarea>
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <p class="error">@errorMessage</p>
+}
+<button @onclick="CreateAsync">Create post</button>
+
+@code {
+    private string title = string.Empty;
+    private string body = string.Empty;
+    private string? errorMessage;
+
+    private async Task CreateAsync()
+    {
+        AuthenticationState state = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        string? idValue = state.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (!int.TryParse(idValue, out int userId))
+        {
+            errorMessage = "You must be logged in to create a post.";
+            return;
+        }
+
+        try
+        {
+            PostDto post = await PostService.CreateAsync(new CreatePostDto { Title = title, Body = body, UserId = userId });
+            Navigation.NavigateTo($"posts/{post.Id}");
+        }
+        catch (Exception exception)
+        {
+            errorMessage = exception.Message;
+        }
+    }
+}

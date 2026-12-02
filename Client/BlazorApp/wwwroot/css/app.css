@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f5f6f8; color: #1f2937; }
+.page-shell { max-width: 900px; margin: 0 auto; background: white; min-height: 100vh; padding: 0 2rem 2rem; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #d1d5db; }
+header a { margin-right: 1rem; color: #1d4ed8; text-decoration: none; }
+button { cursor: pointer; padding: .45rem .7rem; }
+input, textarea { display: block; width: 100%; max-width: 520px; margin: .35rem 0 1rem; padding: .5rem; box-sizing: border-box; }
+textarea { min-height: 8rem; }
+.error { color: #b91c1c; }
+.post-card, .comment { border: 1px solid #d1d5db; border-radius: 6px; padding: 1rem; margin: 1rem 0; }

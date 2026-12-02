@@ -1,0 +1,78 @@
+@page "/posts/{Id:int}"
+@inject BlazorApp.HttpServices.IPostService PostService
+@inject BlazorApp.HttpServices.ICommentService CommentService
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@using System.Security.Claims
+
+<PageTitle>Post</PageTitle>
+
+@if (post is null)
+{
+    <p>Loading post...</p>
+}
+else
+{
+    <article class="post-card">
+        <h1>@post.Title</h1>
+        <p>By @post.AuthorName</p>
+        <p>@post.Body</p>
+    </article>
+
+    <h2>Comments</h2>
+    @foreach (CommentDto comment in comments)
+    {
+        <div class="comment"><strong>@comment.AuthorName</strong><p>@comment.Body</p></div>
+    }
+
+    <AuthorizeView>
+        <Authorized>
+            <h2>Add comment</h2>
+            <textarea @bind="commentBody"></textarea>
+            @if (!string.IsNullOrWhiteSpace(errorMessage))
+            {
+                <p class="error">@errorMessage</p>
+            }
+            <button @onclick="AddCommentAsync">Add comment</button>
+        </Authorized>
+        <NotAuthorized>
+            <p><a href="login">Log in</a> to add a comment.</p>
+        </NotAuthorized>
+    </AuthorizeView>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PostDto? post;
+    private IReadOnlyList<CommentDto> comments = [];
+    private string commentBody = string.Empty;
+    private string? errorMessage;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        post = await PostService.GetSingleAsync(Id);
+        comments = await CommentService.GetForPostAsync(Id);
+    }
+
+    private async Task AddCommentAsync()
+    {
+        AuthenticationState state = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        string? idValue = state.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (!int.TryParse(idValue, out int userId))
+        {
+            errorMessage = "You must be logged in to add a comment.";
+            return;
+        }
+
+        try
+        {
+            await CommentService.CreateAsync(new CreateCommentDto { Body = commentBody, UserId = userId, PostId = Id });
+            commentBody = string.Empty;
+            comments = await CommentService.GetForPostAsync(Id);
+        }
+        catch (Exception exception)
+        {
+            errorMessage = exception.Message;
+        }
+    }
+}

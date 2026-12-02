@@ -1,0 +1,37 @@
+@page "/posts"
+@inject BlazorApp.HttpServices.IPostService PostService
+
+<PageTitle>Posts</PageTitle>
+
+<h1>Posts</h1>
+<AuthorizeView>
+    <Authorized><p><a href="posts/new">Create a new post</a></p></Authorized>
+</AuthorizeView>
+
+@if (posts is null)
+{
+    <p>Loading posts...</p>
+}
+else if (posts.Count == 0)
+{
+    <p>No posts yet.</p>
+}
+else
+{
+    @foreach (PostDto post in posts)
+    {
+        <article class="post-card">
+            <h2><a href="posts/@post.Id">@post.Title</a></h2>
+            <p>By @post.AuthorName</p>
+        </article>
+    }
+}
+
+@code {
+    private IReadOnlyList<PostDto>? posts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        posts = await PostService.GetManyAsync();
+    }
+}

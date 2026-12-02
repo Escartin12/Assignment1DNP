@@ -1,0 +1,45 @@
+@page "/login"
+@inject SimpleAuthProvider AuthProvider
+@inject NavigationManager Navigation
+
+<PageTitle>Log in</PageTitle>
+
+<AuthorizeView>
+    <NotAuthorized>
+        <h1>Log in</h1>
+        <label>User name</label>
+        <input @bind="userName" />
+        <label>Password</label>
+        <input type="password" @bind="password" />
+        @if (!string.IsNullOrWhiteSpace(errorMessage))
+        {
+            <p class="error">@errorMessage</p>
+        }
+        <button @onclick="LoginAsync">Log in</button>
+    </NotAuthorized>
+    <Authorized>
+        <h1>You are already logged in.</h1>
+        <p>Hello, @context.User.Identity?.Name.</p>
+        <a href="posts">Browse posts</a>
+    </Authorized>
+</AuthorizeView>
+
+@code {
+    private string userName = string.Empty;
+    private string password = string.Empty;
+    private string? errorMessage;
+
+    private async Task LoginAsync()
+    {
+        errorMessage = null;
+        try
+        {
+            await AuthProvider.LoginAsync(userName, password);
+            Navigation.NavigateTo("/");
+        }
+        catch (Exception exception)
+        {
+            errorMessage = exception.Message;
+        }
+    }
+}

@@ -54,7 +54,7 @@ public class UserInMemoryRepository : IUserRepository
         User? user = users.SingleOrDefault(u => u.Id == id);
 
         if (user is null)
-        {
+        {   
             throw new InvalidOperationException(
                 $"User with ID '{id}' not found");
         }
